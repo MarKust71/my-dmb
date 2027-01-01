@@ -7,7 +7,6 @@ import { formatDate } from '@/helpers/format-date'
 import { formatDateRange } from '@/helpers/format-date-range'
 import { isEventOver } from '@/helpers/is-event-over'
 import { isMultiDay } from '@/helpers/is-multi-day'
-import { WEEKLY_LABELS } from '@/helpers/next-weekday'
 import { requireAdmin } from '@/lib/admin'
 import { db } from '@/lib/db'
 import { EVENT_TYPES } from '@/schemas/event'
@@ -29,15 +28,11 @@ const EventsAdminPage = async () => {
     orderBy: [{ dateStart: 'desc' }, { timeStart: 'desc' }],
   })
 
-  const recurringEvents = await db.recurringEvent.findMany({
-    orderBy: [{ weekday: 'asc' }, { timeStart: 'asc' }],
-  })
-
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="mb-6 text-2xl font-semibold">Wydarzenia</h1>
+    <div className="mx-auto flex w-full max-w-3xl flex-col md:h-full">
+      <h1 className="mb-6 shrink-0 text-2xl font-semibold">Wydarzenia</h1>
 
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-6 flex shrink-0 flex-wrap gap-2">
         <Button asChild>
           <Link href="/admin/events/new" className={primaryLink}>
             Nowe wydarzenie
@@ -63,11 +58,11 @@ const EventsAdminPage = async () => {
         })}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 pb-8 md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-3">
         {events.map((event) => (
           <Card
             key={event.id}
-            className="flex flex-wrap items-center justify-between gap-3 p-4"
+            className="flex shrink-0 flex-wrap items-center justify-between gap-3 p-4"
           >
             <div>
               <div className="font-semibold">{event.title}</div>
@@ -98,44 +93,6 @@ const EventsAdminPage = async () => {
                 </Link>
               </Button>
             </div>
-          </Card>
-        ))}
-      </div>
-
-      <h2 className="mb-4 mt-10 text-xl font-semibold">Cykliczne online</h2>
-
-      <Button className="mb-4" asChild>
-        <Link href="/admin/events/recurring/new" className={primaryLink}>
-          Nowe wydarzenie cykliczne
-        </Link>
-      </Button>
-
-      <div className="flex flex-col gap-3">
-        {recurringEvents.map((event) => (
-          <Card
-            key={event.id}
-            className="flex flex-wrap items-center justify-between gap-3 p-4"
-          >
-            <div>
-              <div className="font-semibold">{event.title}</div>
-
-              <div className="text-sm text-muted-foreground">
-                {WEEKLY_LABELS[event.weekday]}
-                {' · '}
-                {event.timeStart} – {event.timeEnd}
-                {' · '}
-                {event.status === 'DRAFT' ? 'Szkic' : 'Opublikowane'}
-              </div>
-            </div>
-
-            <Button size="sm" asChild>
-              <Link
-                href={`/admin/events/recurring/${event.id}`}
-                className={primaryLink}
-              >
-                Edytuj
-              </Link>
-            </Button>
           </Card>
         ))}
       </div>

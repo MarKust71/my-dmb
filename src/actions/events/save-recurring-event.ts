@@ -40,7 +40,7 @@ export const saveRecurringEvent = async (
   }
 
   revalidatePath('/')
-  revalidatePath('/admin/events')
+  revalidatePath('/admin/events/recurring')
 
   return { success: true }
 }

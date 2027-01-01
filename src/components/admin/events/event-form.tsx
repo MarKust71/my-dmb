@@ -80,7 +80,7 @@ export const EventForm = ({
     })
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-8">
+    <div className="mx-auto w-full max-w-xl md:pb-8">
       <h1 className="mb-6 text-2xl font-semibold">{heading}</h1>
 
       <form

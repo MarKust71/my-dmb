@@ -66,12 +66,12 @@ export const RecurringEventForm = ({
           return
         }
 
-        router.push('/admin/events')
+        router.push('/admin/events/recurring')
       })
     })
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-8">
+    <div className="mx-auto w-full max-w-xl md:pb-8">
       <h1 className="mb-6 text-2xl font-semibold">{heading}</h1>
 
       <form
@@ -131,7 +131,7 @@ export const RecurringEventForm = ({
           </Button>
 
           <Button variant="ghost" asChild>
-            <Link href="/admin/events">Anuluj</Link>
+            <Link href="/admin/events/recurring">Anuluj</Link>
           </Button>
         </div>
       </form>
