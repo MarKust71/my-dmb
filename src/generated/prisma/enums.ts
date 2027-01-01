@@ -21,6 +21,7 @@ export const EventType = {
   DIAMOND_EVENT: 'DIAMOND_EVENT',
   POWER_CAMPUS: 'POWER_CAMPUS',
   START_UP: 'START_UP',
+  LEADER_CLUB: 'LEADER_CLUB',
   OTHER: 'OTHER'
 } as const
 

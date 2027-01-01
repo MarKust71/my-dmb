@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const COPY_TYPES = ['DIAMOND_EVENT', 'POWER_CAMPUS'] as const
+const COPY_TYPES = ['DIAMOND_EVENT', 'POWER_CAMPUS', 'LEADER_CLUB'] as const
 
 // .theme-dmb a narzuca złoty kolor, stąd "!" na linkach stylowanych jak przyciski
 const primaryLink = '!text-primary-foreground'

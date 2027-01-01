@@ -4,6 +4,7 @@ export const EVENT_TYPES = {
   DIAMOND_EVENT: 'Diamond Event',
   POWER_CAMPUS: 'PowerCampus',
   START_UP: 'Start-Up',
+  LEADER_CLUB: 'Leader Club',
   OTHER: 'Inne',
 } as const
 
