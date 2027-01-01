@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Zapis i listowanie odbywają się tylko przez serwer aplikacji (konto serwisowe,
+// które omija te reguły). Linki z tokenem również działają niezależnie od nich.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Część linków w aplikacji nie ma tokenu: można pobrać znany plik, bez listowania
+    match /media/{allPaths=**} {
+      allow get: if true;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

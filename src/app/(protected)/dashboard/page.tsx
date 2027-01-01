@@ -3,7 +3,6 @@ import { Metadata } from 'next'
 
 import { DashboardSessionBox } from '@/components/dashboard/dashboard-session-box'
 import { DashboardWrapper } from '@/components/dashboard/dashboard-wrapper'
-import { FileUpload } from '@/components/file-upload'
 import { requireAdmin } from '@/lib/admin'
 import { sendMail } from '@/lib/mail'
 import { InitMraContext } from '@/components/products/mra/init-mra-context'
@@ -133,8 +132,6 @@ const DashboardPage = async () => {
           Konsultacje
         </Link>
       </div>
-
-      <FileUpload />
 
       <InitMraContext />
     </DashboardWrapper>
