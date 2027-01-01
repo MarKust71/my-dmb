@@ -16,6 +16,7 @@ model User {
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
   password      String?
+  role          UserRole        @default(USER)
   accounts      Account[]
   Authenticator Authenticator[]
   sessions      Session[]
@@ -123,4 +124,41 @@ model MraApplication {
   context   MraContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
 
   @@unique([email, contextId])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum EventType {
+  DIAMOND_EVENT
+  POWER_CAMPUS
+  START_UP
+  OTHER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Event {
+  id         String      @id @default(cuid())
+  type       EventType
+  status     EventStatus @default(DRAFT)
+  title      String
+  dateStart  String // 'YYYY-MM-DD', czas lokalny (Europe/Warsaw)
+  dateEnd    String?
+  timeStart  String // 'HH:MM'
+  timeEnd    String
+  location   String?
+  image      String?
+  href       String?
+  agendaHref String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  @@index([status, dateStart])
+  @@index([type, dateStart])
 }

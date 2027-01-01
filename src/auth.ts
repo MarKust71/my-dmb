@@ -8,4 +8,11 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
   session: { strategy: 'jwt' },
   ...authConfig,
+  callbacks: {
+    session({ session, token }) {
+      if (token.sub) session.user.id = token.sub
+
+      return session
+    },
+  },
 })

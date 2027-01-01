@@ -4,7 +4,7 @@ import { Metadata } from 'next'
 import { DashboardSessionBox } from '@/components/dashboard/dashboard-session-box'
 import { DashboardWrapper } from '@/components/dashboard/dashboard-wrapper'
 import { FileUpload } from '@/components/file-upload'
-import { auth } from '@/auth'
+import { requireAdmin } from '@/lib/admin'
 import { sendMail } from '@/lib/mail'
 import { InitMraContext } from '@/components/products/mra/init-mra-context'
 
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const DashboardPage = async () => {
-  const session = await auth()
+  const { session } = await requireAdmin()
 
   // await sendMail({
   //   from: 'Acme <rejestracja@mydmb.pl>',
@@ -86,6 +86,12 @@ const DashboardPage = async () => {
             Product | MRA | Reports
           </Link>
         </div>
+
+        <div className={'flex mb-2'} />
+
+        <Link href={'/admin/events'} className={'flex'}>
+          Wydarzenia | panel
+        </Link>
 
         <div className={'flex mb-2'} />
 
