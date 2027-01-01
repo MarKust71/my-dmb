@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import { saveEvent } from '@/actions/events/save-event'
 import { ImageField } from '@/components/admin/events/image-field'
+import { ImagePreview } from '@/components/admin/events/image-preview'
 import { FormError } from '@/components/auth/form-error'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -58,6 +59,7 @@ export const EventForm = ({
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors },
   } = useForm<EventFormValues>({
     resolver: zodResolver(EventSchema),
@@ -120,11 +122,15 @@ export const EventForm = ({
             />
 
             {name === 'image' && (
-              <ImageField
-                onSelect={(url) =>
-                  setValue('image', url, { shouldValidate: true })
-                }
-              />
+              <>
+                <ImagePreview url={watch('image')} />
+
+                <ImageField
+                  onSelect={(url) =>
+                    setValue('image', url, { shouldValidate: true })
+                  }
+                />
+              </>
             )}
 
             {errors[name] && (
