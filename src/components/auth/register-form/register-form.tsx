@@ -38,8 +38,8 @@ export const RegisterForm = () => {
 
   return (
     <AuthCardWrapper
-      headerLabel={'Create an account'}
-      backButtonLabel={'Already have an account?'}
+      headerLabel={'Załóż konto'}
+      backButtonLabel={'Masz już konto? Zaloguj się'}
       backButtonHref={'/auth/login'}
       showSocialButtons
     >
@@ -48,8 +48,8 @@ export const RegisterForm = () => {
           <div className={'space-y-4'}>
             <AuthFormField
               name={'name'}
-              label={'Name'}
-              placeholder={'John Doe'}
+              label={'Imię i nazwisko'}
+              placeholder={'Jan Kowalski'}
               type={'text'}
               control={form.control}
               disabled={isPending}
@@ -57,8 +57,8 @@ export const RegisterForm = () => {
 
             <AuthFormField
               name={'email'}
-              label={'Email'}
-              placeholder={'john.doe@example.com'}
+              label={'E-mail'}
+              placeholder={'jan.kowalski@example.com'}
               type={'email'}
               control={form.control}
               disabled={isPending}
@@ -66,7 +66,7 @@ export const RegisterForm = () => {
 
             <AuthFormField
               name={'password'}
-              label={'Password'}
+              label={'Hasło'}
               placeholder={'******'}
               type={'password'}
               control={form.control}
@@ -77,7 +77,7 @@ export const RegisterForm = () => {
           <FormError message={error || ''} />
 
           <Button type={'submit'} className={'w-full'} disabled={isPending}>
-            Register
+            Zarejestruj się
           </Button>
         </form>
       </Form>

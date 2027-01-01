@@ -1,16 +1,17 @@
+import { DashboardWrapper } from '@/components/dashboard/dashboard-wrapper'
+
 type AuthLayoutProps = {
   children: React.ReactNode
 }
 
+// To samo tło i motyw co na stronie głównej
 const AuthLayout = ({ children }: AuthLayoutProps) => {
   return (
-    <div
-      className={
-        'h-full flex items-center justify-center bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-400 to-blue-800'
-      }
-    >
-      {children}
-    </div>
+    <DashboardWrapper>
+      <div className="flex min-h-dvh items-center justify-center px-4 py-12 text-foreground">
+        {children}
+      </div>
+    </DashboardWrapper>
   )
 }
 

@@ -37,8 +37,8 @@ export const LoginForm = () => {
 
   return (
     <AuthCardWrapper
-      headerLabel={'Welcome back'}
-      backButtonLabel={"Don't have an account?"}
+      headerLabel={'Witaj ponownie'}
+      backButtonLabel={'Nie masz konta? Zarejestruj się'}
       backButtonHref={'/auth/register'}
       showSocialButtons
     >
@@ -47,8 +47,8 @@ export const LoginForm = () => {
           <div className={'space-y-4'}>
             <AuthFormField
               name={'email'}
-              label={'Email'}
-              placeholder={'john.doe@example.com'}
+              label={'E-mail'}
+              placeholder={'jan.kowalski@example.com'}
               type={'email'}
               control={form.control}
               disabled={isPending}
@@ -57,7 +57,7 @@ export const LoginForm = () => {
 
             <AuthFormField
               name={'password'}
-              label={'Password'}
+              label={'Hasło'}
               placeholder={'********'}
               type={'password'}
               control={form.control}
@@ -69,7 +69,7 @@ export const LoginForm = () => {
           <FormError message={error || ''} />
 
           <Button type={'submit'} className={'w-full'} disabled={isPending}>
-            Login
+            Zaloguj się
           </Button>
         </form>
       </Form>

@@ -7,22 +7,22 @@ const dateTimeRegExp =
 
 export const LoginSchema = z.object({
   email: z.email({
-    message: 'Valid email address is required',
+    message: 'Podaj poprawny adres e-mail',
   }),
   password: z.string().min(1, {
-    message: 'Password is required',
+    message: 'Podaj hasło',
   }),
 })
 
 export const RegisterSchema = z.object({
   name: z.string().min(1, {
-    message: 'name is required',
+    message: 'Podaj imię i nazwisko',
   }),
   email: z.email({
-    message: 'Valid email address is required',
+    message: 'Podaj poprawny adres e-mail',
   }),
   password: z.string().min(6, {
-    message: 'At least 6 characters required',
+    message: 'Hasło musi mieć co najmniej 6 znaków',
   }),
 })
 
