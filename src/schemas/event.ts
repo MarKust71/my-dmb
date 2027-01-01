@@ -23,15 +23,23 @@ const isAllowedImage = (value: string) => {
 }
 
 // Ścieżka w aplikacji albo adres https (bez np. "javascript:")
-const link = z
+export const link = z
   .string()
   .trim()
   .regex(/^($|\/(?!\/)|https:\/\/)/, 'Podaj ścieżkę od "/" albo adres https://')
 
 // '24:00' jest dozwolone jako koniec dnia
-const time = z
+export const time = z
   .string()
   .regex(/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/, 'Godzina w formacie GG:MM')
+
+export const image = z
+  .string()
+  .trim()
+  .refine(
+    (value) => value === '' || isAllowedImage(value),
+    `Adres https z: ${IMAGE_HOSTS.join(', ')}`
+  )
 
 export const EventSchema = z
   .object({
@@ -42,13 +50,7 @@ export const EventSchema = z
     timeStart: time,
     timeEnd: time,
     location: z.string().trim(),
-    image: z
-      .string()
-      .trim()
-      .refine(
-        (value) => value === '' || isAllowedImage(value),
-        `Adres https z: ${IMAGE_HOSTS.join(', ')}`
-      ),
+    image,
     href: link,
     agendaHref: link,
   })
@@ -64,3 +66,20 @@ export const EventSchema = z
   )
 
 export type EventFormValues = z.infer<typeof EventSchema>
+
+export const RecurringEventSchema = z
+  .object({
+    title: z.string().trim().min(1, 'Podaj tytuł'),
+    weekday: z.string().regex(/^[0-6]$/, 'Wybierz dzień tygodnia'),
+    timeStart: time,
+    timeEnd: time,
+    location: z.string().trim(),
+    image,
+    href: link,
+  })
+  .refine((data) => data.timeEnd > data.timeStart, {
+    path: ['timeEnd'],
+    message: 'Koniec musi być po początku',
+  })
+
+export type RecurringEventFormValues = z.infer<typeof RecurringEventSchema>

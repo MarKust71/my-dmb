@@ -12,9 +12,13 @@ import { HomePageEvent } from '@/components/home-page/home-page-event.types'
 
 type HomePageProps = {
   upcomingEvents: HomePageEvent[]
+  onlineEvents: HomePageEvent[]
 }
 
-export default function HomePage({ upcomingEvents }: HomePageProps) {
+export default function HomePage({
+  upcomingEvents,
+  onlineEvents,
+}: HomePageProps) {
   const gridColsClass: Record<number, string> = {
     1: 'md:grid-cols-1',
     2: 'md:grid-cols-2',
@@ -96,7 +100,7 @@ export default function HomePage({ upcomingEvents }: HomePageProps) {
 
           <div className={'mb-4'} />
 
-          <OnlineEvents />
+          <OnlineEvents events={onlineEvents} />
 
           <section className="grid gap-4">
             <div

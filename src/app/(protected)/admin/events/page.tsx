@@ -7,6 +7,7 @@ import { formatDate } from '@/helpers/format-date'
 import { formatDateRange } from '@/helpers/format-date-range'
 import { isEventOver } from '@/helpers/is-event-over'
 import { isMultiDay } from '@/helpers/is-multi-day'
+import { WEEKLY_LABELS } from '@/helpers/next-weekday'
 import { requireAdmin } from '@/lib/admin'
 import { db } from '@/lib/db'
 import { EVENT_TYPES } from '@/schemas/event'
@@ -26,6 +27,10 @@ const EventsAdminPage = async () => {
 
   const events = await db.event.findMany({
     orderBy: [{ dateStart: 'desc' }, { timeStart: 'desc' }],
+  })
+
+  const recurringEvents = await db.recurringEvent.findMany({
+    orderBy: [{ weekday: 'asc' }, { timeStart: 'asc' }],
   })
 
   return (
@@ -93,6 +98,44 @@ const EventsAdminPage = async () => {
                 </Link>
               </Button>
             </div>
+          </Card>
+        ))}
+      </div>
+
+      <h2 className="mb-4 mt-10 text-xl font-semibold">Cykliczne online</h2>
+
+      <Button className="mb-4" asChild>
+        <Link href="/admin/events/recurring/new" className={primaryLink}>
+          Nowe wydarzenie cykliczne
+        </Link>
+      </Button>
+
+      <div className="flex flex-col gap-3">
+        {recurringEvents.map((event) => (
+          <Card
+            key={event.id}
+            className="flex flex-wrap items-center justify-between gap-3 p-4"
+          >
+            <div>
+              <div className="font-semibold">{event.title}</div>
+
+              <div className="text-sm text-muted-foreground">
+                {WEEKLY_LABELS[event.weekday]}
+                {' · '}
+                {event.timeStart} – {event.timeEnd}
+                {' · '}
+                {event.status === 'DRAFT' ? 'Szkic' : 'Opublikowane'}
+              </div>
+            </div>
+
+            <Button size="sm" asChild>
+              <Link
+                href={`/admin/events/recurring/${event.id}`}
+                className={primaryLink}
+              >
+                Edytuj
+              </Link>
+            </Button>
           </Card>
         ))}
       </div>

@@ -10,16 +10,16 @@ export const nextWeekday = (dayOfWeek: number): Date => {
   return result
 }
 
-// Mapowanie polskich nazw dni na numer dnia tygodnia
-const DAY_MAP: Record<string, number> = {
-  'każdy poniedziałek': 1,
-  'każdy wtorek': 2,
-  'każda środa': 3,
-  'każdy czwartek': 4,
-  'każdy piątek': 5,
-  'każda sobota': 6,
-  'każda niedziela': 0,
-}
+// Indeks = numer dnia tygodnia (0 = niedziela)
+export const WEEKLY_LABELS = [
+  'każda niedziela',
+  'każdy poniedziałek',
+  'każdy wtorek',
+  'każda środa',
+  'każdy czwartek',
+  'każdy piątek',
+  'każda sobota',
+]
 
 export const parseDateOrWeekday = (date: string): Date | null => {
   // Próba parsowania ISO
@@ -27,8 +27,8 @@ export const parseDateOrWeekday = (date: string): Date | null => {
   if (!isNaN(iso.getTime())) return iso
 
   // Próba mapowania polskiego dnia tygodnia
-  const dayOfWeek = DAY_MAP[date.toLowerCase()]
-  if (dayOfWeek !== undefined) return nextWeekday(dayOfWeek)
+  const dayOfWeek = WEEKLY_LABELS.indexOf(date.toLowerCase())
+  if (dayOfWeek !== -1) return nextWeekday(dayOfWeek)
 
   return null
 }
