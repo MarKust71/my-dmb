@@ -14,6 +14,8 @@ export default {
     GitHub({
       clientId: process.env.GITHUB_CLIENT_ID!,
       clientSecret: process.env.GITHUB_CLIENT_SECRET!,
+      // GitHub dokleja "iss" do adresu powrotnego; bez tej wartości Auth.js go odrzuca
+      issuer: 'https://github.com/login/oauth',
       allowDangerousEmailAccountLinking: true,
       profile: (profile) => ({
         id: profile.id.toString(),
