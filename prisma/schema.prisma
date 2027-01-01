@@ -162,3 +162,18 @@ model Event {
   @@index([status, dateStart])
   @@index([type, dateStart])
 }
+
+// Wydarzenia cotygodniowe (online). Osobna tabela, bo nie mają daty.
+model RecurringEvent {
+  id        String      @id @default(cuid())
+  status    EventStatus @default(DRAFT)
+  title     String
+  weekday   Int // 0 = niedziela, 1 = poniedziałek, ..., 6 = sobota
+  timeStart String // 'HH:MM'
+  timeEnd   String
+  location  String?
+  image     String?
+  href      String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
