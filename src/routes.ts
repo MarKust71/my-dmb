@@ -4,6 +4,9 @@ export const publicRoutes = [
   '/',
   '/api/webhooks/mailerlite', // TODO: secure it later!
   '/artistry-holistic-promo',
+  '/auth/new-password',
+  '/auth/reset',
+  '/auth/verify',
   '/body-cleansing-program',
   '/c',
   '/e',

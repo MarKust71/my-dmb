@@ -4,8 +4,9 @@ import * as z from 'zod'
 import bcrypt from 'bcryptjs'
 
 import { RegisterSchema } from '@/schemas'
+import { normalizeEmail } from '@/lib/auth/email'
+import { sendAuthLink } from '@/lib/auth/send-auth-link'
 import { db } from '@/lib/db'
-import { getUserByEmail } from '@/data/auth/user'
 
 export const register = async (values: z.infer<typeof RegisterSchema>) => {
   const validatedFields = RegisterSchema.safeParse(values)
@@ -14,24 +15,35 @@ export const register = async (values: z.infer<typeof RegisterSchema>) => {
     return { error: 'Popraw błędy w formularzu' }
   }
 
-  const { email, password, name } = validatedFields.data
+  const { password, name } = validatedFields.data
+  const email = normalizeEmail(validatedFields.data.email)
   const hashedPassword = await bcrypt.hash(password, 10)
 
-  const existingUser = await getUserByEmail(email)
-
-  if (existingUser) {
-    return { error: 'Konto z tym adresem już istnieje' }
-  }
-
-  await db.user.create({
-    data: {
-      email,
-      password: hashedPassword,
-      name,
-    },
+  const existingUser = await db.user.findUnique({
+    where: { email },
+    include: { accounts: true },
   })
 
-  // TODO: Send email confirmation
+  // Niedokończoną rejestrację można powtórzyć; innych kont nie ruszamy
+  if (
+    existingUser &&
+    (existingUser.emailVerified || existingUser.accounts.length > 0)
+  ) {
+    return {
+      error:
+        'Konto z tym adresem już istnieje. Zaloguj się albo użyj „Ustaw lub zresetuj hasło”.',
+    }
+  }
 
-  return { success: true }
+  await db.user.upsert({
+    where: { email },
+    create: { email, password: hashedPassword, name },
+    update: { password: hashedPassword, name },
+  })
+
+  if (!(await sendAuthLink('verify', email))) {
+    return { error: 'Nie udało się wysłać e-maila. Spróbuj ponownie.' }
+  }
+
+  return { success: 'Wysłaliśmy link potwierdzający. Sprawdź skrzynkę.' }
 }

@@ -26,6 +26,10 @@ export const RegisterSchema = z.object({
   }),
 })
 
+export const ResetSchema = LoginSchema.pick({ email: true })
+
+export const NewPasswordSchema = RegisterSchema.pick({ password: true })
+
 export const ContactFormSchema = z.object({
   email: z.email({
     message: 'To nie jest poprawny email',

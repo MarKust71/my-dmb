@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState, useTransition } from 'react'
+import Link from 'next/link'
 
 import { AuthCardWrapper } from '@/components/auth/auth-card-wrapper'
 import { LoginSchema } from '@/schemas'
@@ -13,8 +14,12 @@ import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/auth/form-error'
 import { login } from '@/actions/auth/login'
 
-export const LoginForm = () => {
-  const [error, setError] = useState<string | undefined>('')
+type LoginFormProps = {
+  initialError?: string
+}
+
+export const LoginForm = ({ initialError = '' }: LoginFormProps) => {
+  const [error, setError] = useState<string | undefined>(initialError)
   const [isPending, startTransition] = useTransition()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
@@ -65,6 +70,13 @@ export const LoginForm = () => {
               autocomplete={'current-password'}
             />
           </div>
+
+          <Link
+            href="/auth/reset"
+            className="block text-right text-sm hover:underline"
+          >
+            Ustaw lub zresetuj hasło
+          </Link>
 
           <FormError message={error || ''} />
 

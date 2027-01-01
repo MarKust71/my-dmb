@@ -12,9 +12,11 @@ import { AuthFormField } from '@/components/auth/auth-form-field'
 import { Button } from '@/components/ui/button'
 import { FormError } from '@/components/auth/form-error'
 import { register } from '@/actions/auth/register'
+import { FormSuccess } from '@/components/auth/form-success'
 
 export const RegisterForm = () => {
   const [error, setError] = useState<string | undefined>('')
+  const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
@@ -28,10 +30,12 @@ export const RegisterForm = () => {
 
   const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
     setError('')
+    setSuccess('')
 
     startTransition(() => {
       register(values).then((data) => {
         setError(data.error)
+        setSuccess(data.success)
       })
     })
   }
@@ -75,6 +79,8 @@ export const RegisterForm = () => {
           </div>
 
           <FormError message={error || ''} />
+
+          <FormSuccess message={success || ''} />
 
           <Button type={'submit'} className={'w-full'} disabled={isPending}>
             Zarejestruj się
