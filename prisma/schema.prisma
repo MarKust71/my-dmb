@@ -135,6 +135,7 @@ enum EventType {
   DIAMOND_EVENT
   POWER_CAMPUS
   START_UP
+  LEADER_CLUB
   OTHER
 }
 
