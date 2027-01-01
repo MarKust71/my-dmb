@@ -83,7 +83,7 @@ export default function HomePage({
               animate={{ opacity: 1 }}
               transition={{ delay: 0.38, duration: 0.6 }}
             >
-              <h1 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h1 className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 Największa na świecie międzynarodowa społeczność
                 ludzi&nbsp;ambitnych i&nbsp;przedsiębiorczych
               </h1>

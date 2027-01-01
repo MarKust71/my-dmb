@@ -11,7 +11,7 @@ export const register = async (values: z.infer<typeof RegisterSchema>) => {
   const validatedFields = RegisterSchema.safeParse(values)
 
   if (!validatedFields.success) {
-    return { error: 'Invalid fields!' }
+    return { error: 'Popraw błędy w formularzu' }
   }
 
   const { email, password, name } = validatedFields.data
@@ -20,7 +20,7 @@ export const register = async (values: z.infer<typeof RegisterSchema>) => {
   const existingUser = await getUserByEmail(email)
 
   if (existingUser) {
-    return { error: 'User already exists!' }
+    return { error: 'Konto z tym adresem już istnieje' }
   }
 
   await db.user.create({
