@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { saveRecurringEvent } from '@/actions/events/save-recurring-event'
+import { ImageField } from '@/components/admin/events/image-field'
 import { FormError } from '@/components/auth/form-error'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -47,6 +48,7 @@ export const RecurringEventForm = ({
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<RecurringEventFormValues>({
     resolver: zodResolver(RecurringEventSchema),
@@ -105,6 +107,14 @@ export const RecurringEventForm = ({
               aria-invalid={!!errors[name]}
               {...register(name)}
             />
+
+            {name === 'image' && (
+              <ImageField
+                onSelect={(url) =>
+                  setValue('image', url, { shouldValidate: true })
+                }
+              />
+            )}
 
             {errors[name] && (
               <p className="text-sm text-destructive">
