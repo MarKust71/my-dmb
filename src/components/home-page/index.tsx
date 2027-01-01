@@ -8,8 +8,13 @@ import { Card } from '@/components/ui/card'
 import { DmbLogo } from '@/components/ui/dmb-logo'
 import { UpcomingEvents } from '@/components/home-page/upcoming-events'
 import { OnlineEvents } from '@/components/home-page/online-events'
+import { HomePageEvent } from '@/components/home-page/home-page-event.types'
 
-export default function HomePage() {
+type HomePageProps = {
+  upcomingEvents: HomePageEvent[]
+}
+
+export default function HomePage({ upcomingEvents }: HomePageProps) {
   const gridColsClass: Record<number, string> = {
     1: 'md:grid-cols-1',
     2: 'md:grid-cols-2',
@@ -87,7 +92,7 @@ export default function HomePage() {
             </motion.div>
           </header>
 
-          <UpcomingEvents />
+          <UpcomingEvents events={upcomingEvents} />
 
           <div className={'mb-4'} />
 

@@ -5,21 +5,13 @@ import { motion } from 'framer-motion'
 import { HomePageEvent } from '@/components/home-page/home-page-event.types'
 import { HomePageEventCard } from '@/components/home-page/home-page-event-card'
 
-import { UPCOMING_EVENTS } from './upcoming-events.constants'
-
-const isInactive = (event: HomePageEvent): boolean => {
-  if (event.inactive !== undefined) return event.inactive
-
-  const [year, month, day] = event.dateStart.split('-').map(Number)
-  const [hours, minutes] = event.timeEnd.split(':').map(Number)
-  const eventEnd = new Date(year, month - 1, day, hours, minutes)
-
-  return new Date() > eventEnd
+type UpcomingEventsProps = {
+  events: HomePageEvent[]
 }
 
-export const UpcomingEvents = () => {
-  const activeEvents = UPCOMING_EVENTS.filter((event) => !isInactive(event))
-
+export const UpcomingEvents = ({
+  events: activeEvents,
+}: UpcomingEventsProps) => {
   if (activeEvents.length === 0) return null
 
   return (
